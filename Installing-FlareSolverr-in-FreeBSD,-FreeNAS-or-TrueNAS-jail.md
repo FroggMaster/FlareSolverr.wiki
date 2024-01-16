@@ -40,7 +40,7 @@ Install the git-tiny package:
 pkg install git-tiny
 ```
 
-Then go to /usr/local/share folder and clone the repository:
+Then go to /tmp/ and clone the repository:
 ```
 cd /tmp/
 git clone https://github.com/FlareSolverr/FlareSolverr.git
@@ -65,7 +65,8 @@ unzip master.zip
 Once you have the FlareSolverr source code downloaded through Git or Zip in /usr/local/share/FlareSolverr, the next step is to download the necessary packages.
 
 ### 4.1 Load Kernel module
-Load kernel module required by Linux compatibility package (probably just linux64 is required but is not my case and I did test). If you do please confirm.
+Load kernel module required by Linux compatibility package (linux64 is probably all that's required but in my scenario I needed both.)
+performed outside of the TrueNAS Jail as kldload cannot be called from within a jail. The jail has access to the same kernels that primary system has access to, thus this command must be run from a shell directly within your TrueNAS System.
 
 ```
 #to load kernels module now
@@ -103,7 +104,7 @@ source /tmp/venv/bin/activate.csh
 
 ### 5.3. Installing requirements
 ```
-cd /tmp/FlareSolverr-master
+cd /tmp/FlareSolverr/
 pip install pyinstaller
 pip install -r requirements.txt
 pip install -r test-requirements.txt
@@ -123,6 +124,8 @@ cd ..
 Those things are required because the program ask for access to particular folder.
 
 ```
+mkdir /home
+chmod 777 /home
 mkdir /app
 chmod 777 /app
 mkdir /.undetected_chromedriver
@@ -139,22 +142,11 @@ chmod 777 /app/chromedriver.exe
 Those things are required for Linux compatibility.
 
 ```
-rm -rf ./dist/package/flaresolverr/chrome/*
-cp /usr/local/bin/chrome ./dist/package/flaresolverr/chrome/chrome
-
-#showing the ELF mark on the file
-brandelf ./dist/package/flaresolverr/*.so.*
-
-#change the ELF mark on the file (if is not 'Linux')
-brandelf -t Linux ./dist/package/flaresolverr/*.so.*
-
-#showing the result of the change
-brandelf ./dist/package/flaresolverr/*.so.*
-
+rm -rf ./dist/package/flaresolverr/_internal/chrome/*
+cp /usr/local/bin/chrome ./dist/package/flaresolverr/_internal/chrome/chrome
 
 # seems to be a a bug of the Linux compatibility package installed earlier the file did not exist, created the file with
 # a symlink with a existing symlink in the hope it will be easier to find than the real file
-
 ln -s /compat/linux/usr/lib64/libc.so.6 /compat/linux/usr/lib64/libc.so.7
 ```
 
@@ -251,9 +243,10 @@ run_rc_command "$1"
 
 ```
 
-## 11. Clean no more usefull files and folders
+## 11. Clean up old residual files and folders
+Before running these commands make sure to cancel out of the Python venv. 
 rm -rf /tmp/venv
-rm -rf /tmp/FlareSolverr-master
+rm -rf /tmp/FlareSolverr
 rm -rf /tmp/build
 rm -rf /tmp/master.zip
 
