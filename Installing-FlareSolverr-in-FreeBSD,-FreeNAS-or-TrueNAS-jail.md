@@ -1,12 +1,6 @@
-Here are the instructions in order to get **FlareSolverr** configured and running at boot in a **FreeBSD** system or in a **FreeBSD** jail.
-
-> This was made in freebsd 13.1-RELEASE-p6 in jail.
-
-> All instructions consider that you will be using the **root** user to execute the commands and flaresover will run **flaresolver** with flaresolver user. Some caveat from the script for to do some **particular** things.
-
-I'll not enter in details about creation of jails.
-But this should work to on the FreeBSD host OS.
-
+These are instructions in order to get **FlareSolverr** configured and running at boot in a **FreeBSD** system or in a **FreeBSD** jail.
+- This tutorial was most recently used to install on a `FreeBSD 13.2-RELEASE-p9` jail in TrueNAS. 
+- All instructions consider that you will be using the **root** user to execute the commands and flaresolverr will run with the flaresolver user.
 
 ## 1. Check if you need to set your date/time
 
@@ -27,7 +21,6 @@ pkg upgrade
 ## 3. Get FlareSolverr
 
 Here you have the option to use **Git** or download the sources directly. It doesn't matter what you choose, the final product will be the same. 
-
 The advantage of the **Git** way is that it is easier to keep **FlareSolverr** updated.
 
 So, follow 3.1 or 3.2, as you wish.
@@ -46,7 +39,7 @@ cd /tmp/
 git clone https://github.com/FlareSolverr/FlareSolverr.git
 ```
 
-### 3.2 Using Zip
+### 3.2 Using Zip (Skip if you've already used GIT)
 
 Go to the [**FlareSolverr** Github page](https://github.com/FlareSolverr/FlareSolverr), click on **Code**, then right-click on "**Download ZIP**" and then choose "**Copy link address**":
 
