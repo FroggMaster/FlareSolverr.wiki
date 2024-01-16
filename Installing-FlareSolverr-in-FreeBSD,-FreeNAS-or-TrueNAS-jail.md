@@ -116,8 +116,8 @@ cd ..
 Those things are required because the program ask for access to particular folder.
 
 ```
-mkdir /home
-chmod 777 /home
+mkdir /home/flaresolverr
+chmod 777 /home/flaresolverr
 mkdir /app
 chmod 777 /app
 mkdir /.undetected_chromedriver
