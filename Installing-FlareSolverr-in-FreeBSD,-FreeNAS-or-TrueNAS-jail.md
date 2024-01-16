@@ -134,11 +134,9 @@ chmod 777 /app/chromedriver.exe
 Those things are required for Linux compatibility.
 
 ```
-rm -rf ./dist/package/flaresolverr/_internal/chrome/*
 cp /usr/local/bin/chrome ./dist/package/flaresolverr/_internal/chrome/chrome
-
-# seems to be a a bug of the Linux compatibility package installed earlier the file did not exist, created the file with
-# a symlink with a existing symlink in the hope it will be easier to find than the real file
+# There may be a bug with the Linux compatibility package installed earlier.
+# The libc.so.7 file did not exist so we create the file with a symlink from an existing file.
 ln -s /compat/linux/usr/lib64/libc.so.6 /compat/linux/usr/lib64/libc.so.7
 ```
 
