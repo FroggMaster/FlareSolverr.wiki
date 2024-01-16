@@ -54,12 +54,11 @@ unzip master.zip
 ```
 
 ## 4. Installing the necessary packages and load necessary kernel module
-
-Once you have the FlareSolverr source code downloaded through Git or Zip in /usr/local/share/FlareSolverr, the next step is to download the necessary packages.
+- Once you have the FlareSolverr source code downloaded through Git or Zip in /tmp/FlareSolverr, the next step is to download the necessary packages.
 
 ### 4.1 Load Kernel module
-Load kernel module required by Linux compatibility package (linux64 is probably all that's required but in my scenario I needed both.)
-performed outside of the TrueNAS Jail as kldload cannot be called from within a jail. The jail has access to the same kernels that primary system has access to, thus this command must be run from a shell directly within your TrueNAS System.
+- Load the kernel module required by the Linux compatibility package (linux64 is probably all that's required but in my scenario I needed both linux and linux64)
+- Make sure to perform these commands outside of the TrueNAS Jail as kldload cannot be called from within a jail. The jail has access to the same kernels that primary system has access to, thus this command **must be run from a shell directly within your TrueNAS System**.
 
 ```
 #to load kernels module now
