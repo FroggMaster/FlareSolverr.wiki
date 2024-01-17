@@ -1,6 +1,6 @@
 These are instructions in order to get **FlareSolverr** configured and running at boot in a **FreeBSD** system or in a **FreeBSD** jail.
 - This tutorial was most recently used to install on a `FreeBSD 13.2-RELEASE-p9` jail in TrueNAS. 
-- All instructions consider that you will be using the **root** user to execute the commands and flaresolverr will run with the flaresolver user.
+- All instructions consider that you will be using the **root** user to execute the commands and FlareSolverr will run with the flaresolverr user.
 
 ## 1. Check if you need to set your date/time
 
@@ -253,7 +253,7 @@ ex:
 sysrc flaresolverr_PORT="80"
 ````
 
-Now you should be able to start the deamon and enjoy!
+Now you should be able to start the daemon and enjoy!
 
 ```
 service flaresolverr start
