@@ -241,24 +241,22 @@ rm -rf /tmp/build
 rm -rf /tmp/master.zip
 
 ## 12. Enable service in rc.conf and start the deamon
+### Enable the Service
 ```
 sysrc flaresolverr_enable="YES"
 ```
 
-You could find all allowed parameter to be used with the rc.d script within the file and configure the parameter with sysrc
-Those parameter will be loaded as variable env
-
-ex:
-````
-sysrc flaresolverr_PORT="80"
-````
-
 Now you should be able to start the daemon and enjoy!
 
+### Start the Service
 ```
 service flaresolverr start
-
+```
+### Check the Status
+```
 service flaresolverr status
-
+```
+### Check the Logs
+```
 tail -f /var/log/flaresolverr/flaresolverr.log
 ```
