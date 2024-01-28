@@ -130,11 +130,22 @@ cp /usr/local/bin/chromedriver /app/chromedriver.exe
 chmod 777 /app/chromedriver.exe
 ```
 
-### 7.3. Linux compatibility
+### 7.2. Linux compatibility
 Those things are required for Linux compatibility.
 
 ```
+rm -rf ./dist/package/flaresolverr/_internal/chrome/*
 cp /usr/local/bin/chrome ./dist/package/flaresolverr/_internal/chrome/chrome
+
+#showing the ELF mark on the file
+brandelf ./dist/package/flaresolverr/flaresolverr
+
+#change the ELF mark on the file (if is not 'Linux')
+brandelf -t Linux ./dist/package/flaresolverr/flaresolverr
+
+#showing the result of the change
+brandelf ./dist/package/flaresolverr/flaresolverr
+
 # There may be a bug with the Linux compatibility package installed earlier.
 # The libc.so.7 file did not exist so we create the file with a symlink from an existing file.
 ln -s /compat/linux/usr/lib64/libc.so.6 /compat/linux/usr/lib64/libc.so.7
@@ -185,7 +196,7 @@ load_rc_config ${name}
 # Defaults
 # Usable parameter in rc.conf with those default parameter
 : ${flaresolverr_enable:=NO}
-: ${flaresolverr_deamon_user:=flaresolverr}
+: ${flaresolverr_daemon_user:=flaresolverr}
 : ${flaresolverr_path:="/usr/local/share/flaresolverr"}
 : ${flaresolverr_LOG_LEVEL:="info"}
 : ${flaresolverr_LOG_HTML:="false"}
@@ -197,18 +208,18 @@ load_rc_config ${name}
 : ${flaresolverr_HOST:="0.0.0.0"}
 : ${flaresolverr_TEST_URL:="https://www.google.com"}
 
-pidfile_deamon="/var/run/flaresolverr/flaresolverr_deamon.pid"
+pidfile_daemon="/var/run/flaresolverr/flaresolverr_daemon.pid"
 pidfile_child="/var/run/flaresolverr/flaresolverr_child.pid"
 procname="${flaresolverr_path}/flaresolverr"
 command="/usr/sbin/daemon"
 
-command_args="-f -p ${pidfile_child} -P ${pidfile_deamon} -o $flaresolverr_log_file -u ${flaresolverr_deamon_user} ${flaresolverr_path}/flaresolverr"
+command_args="-f -p ${pidfile_child} -P ${pidfile_daemon} -o $flaresolverr_log_file -u ${flaresolverr_daemon_user} ${flaresolverr_path}/flaresolverr"
 
 flaresolverr_prestart()
 {
 
-    install -d -o root -g $flaresolverr_deamon_user /var/run/flaresolverr
-    install -d -o root -g $flaresolverr_deamon_user /var/log/flaresolverr
+    install -d -o root -g $flaresolverr_daemon_user /var/run/flaresolverr
+    install -d -o root -g $flaresolverr_daemon_user /var/log/flaresolverr
 
     export LOG_LEVEL=$flaresolverr_LOG_LEVEL
     export LOG_HTML=$flaresolverr_LOG_HTML
@@ -226,7 +237,7 @@ flaresolverr_prestart()
 flaresolverr_poststop()
 {
     sleep 2
-    killall -u ${flaresolverr_deamon_user} -c Xvfb
+    killall -u ${flaresolverr_daemon_user} -c Xvfb
 }
 
 run_rc_command "$1"
@@ -240,7 +251,7 @@ rm -rf /tmp/FlareSolverr
 rm -rf /tmp/build
 rm -rf /tmp/master.zip
 
-## 12. Enable service in rc.conf and start the deamon
+## 12. Enable service in rc.conf and start the daemon
 ### Enable the Service
 ```
 sysrc flaresolverr_enable="YES"
